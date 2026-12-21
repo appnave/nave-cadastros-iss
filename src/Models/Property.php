@@ -23,10 +23,18 @@ class Property extends Model
     ];
 
     public const STATUS_LIST = [
+        'pre_registration' => 'Pré-cadastro',
         'available_for_sale' => 'Disponível para venda',
         'in_analysis' => 'Em análise',
         'passed_on' => 'Repassado',
         'unavailable' => 'Indisponível',
+        'canceled' => 'Cancelado',
+        'rescinded' => 'Distratado',
+    ];
+
+    public const MODALITY_LIST = [
+        'dation' => 'Dação',
+        'promise' => 'Promessa',
     ];
 
     public const ESTATE_TYPE_LIST = [
@@ -150,6 +158,8 @@ class Property extends Model
         'property_renovation_year',
         'exclusivity',
         'accept_financing',
+        'modality',
+        'is_incorporated_into_stock',
     ];
 
     protected $casts = [
@@ -158,6 +168,7 @@ class Property extends Model
         'authorized_commercialization' => 'boolean',
         'exclusivity' => 'boolean',
         'accept_financing' => 'boolean',
+        'is_incorporated_into_stock' => 'boolean',
     ];
 
     public function getRouteKeyName(): string
