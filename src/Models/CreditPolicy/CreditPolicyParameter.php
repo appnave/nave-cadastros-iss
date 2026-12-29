@@ -4,6 +4,7 @@ namespace Bildvitta\IssProduto\Models\CreditPolicy;
 
 use Bildvitta\IssProduto\Enums\CreditPolicy\Parameter\Type;
 use Bildvitta\IssProduto\Traits\UsesProdutoDB;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -25,6 +26,13 @@ class CreditPolicyParameter extends Model
         'verge_five' => 'float',
         'type' => Type::class,
     ];
+
+    protected static function booted(): void
+    {
+        static::addGlobalScope('known_types', function (Builder $query) {
+            $query->whereIn($query->qualifyColumn('type'), array_column(Type::cases(), 'value'));
+        });
+    }
 
     public function getRouteKeyName(): string
     {
