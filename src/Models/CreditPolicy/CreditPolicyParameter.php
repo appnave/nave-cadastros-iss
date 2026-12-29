@@ -19,6 +19,7 @@ class CreditPolicyParameter extends Model
 
     protected $casts = [
         'is_approval_required' => 'boolean',
+        'is_income_proof_required' => 'boolean',
         'verge_one' => 'float',
         'verge_two' => 'float',
         'verge_three' => 'float',
