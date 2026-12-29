@@ -123,6 +123,7 @@ Integrações disponíveis no pacote:
 - `realStateDevelopment()->mirrors()->reflectorUnities()`
 - `buyingOptions()->search()`
 - `buyingOptions()->find()`
+- `properties()->create()`
 
 ## Convenções
 - Estilo de código com `php-cs-fixer` e regras PSR-2
